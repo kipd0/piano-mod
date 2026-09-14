@@ -1,6 +1,7 @@
 package dev.kipd0.piano;
 
 import dev.kipd0.piano.config.Song;
+import dev.kipd0.piano.config.SongNote;
 
 public class SongPlayer {
     private Song song;
@@ -8,63 +9,100 @@ public class SongPlayer {
     private boolean playing;
 
     public boolean play(Song song) {
-        if (song == null || song.notes == null || song.notes.isEmpty()) {
+        if (song == null
+                || song.notes == null
+                || song.notes.isEmpty()) {
             return false;
         }
 
-        this.song = song;
-        index = 0;
-        playing = true;
+        this.song =
+                song;
+
+        index =
+                0;
+
+        playing =
+                true;
+
         return true;
     }
 
     public void stop() {
-        song = null;
-        index = 0;
-        playing = false;
+        song =
+                null;
+
+        index =
+                0;
+
+        playing =
+                false;
     }
 
     public boolean isPlaying() {
         return playing;
     }
 
-    public int currentNote() {
-        if (!playing || song == null || index < 0 || index >= song.notes.size()) {
-            return -1;
+    public SongNote currentNote() {
+        if (!playing
+                || song == null
+                || index < 0
+                || index >= song.notes.size()) {
+            return null;
         }
-        return song.notes.get(index).noteBlock;
+
+        return song.notes.get(index);
     }
 
-    public int nextNote() {
-        if (!playing || song == null || index + 1 >= song.notes.size()) {
-            return -1;
+    public SongNote nextNote() {
+        if (!playing
+                || song == null
+                || index + 1 >= song.notes.size()) {
+            return null;
         }
-        return song.notes.get(index + 1).noteBlock;
+
+        return song.notes.get(
+                index + 1
+        );
     }
 
     public int remainingRepeats() {
-        int note = currentNote();
-        if (note < 0 || song == null) {
+        SongNote current =
+                currentNote();
+
+        if (current == null
+                || song == null) {
             return 0;
         }
 
-        int count = 1;
-        for (int i = index + 1; i < song.notes.size(); i++) {
-            if (song.notes.get(i).noteBlock != note) {
+        int count =
+                1;
+
+        for (
+                int i = index + 1;
+                i < song.notes.size();
+                i++
+        ) {
+            if (!current.sameNote(
+                    song.notes.get(i)
+            )) {
                 break;
             }
+
             count++;
         }
+
         return count;
     }
 
-    public void acceptNote(int note) {
-        if (!playing || note != currentNote()) {
+    public void acceptCurrentNote() {
+        if (!playing) {
             return;
         }
 
         index++;
-        if (song == null || index >= song.notes.size()) {
+
+        if (song == null
+                || index >= song.notes.size()) {
             stop();
         }
     }
