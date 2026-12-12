@@ -5,7 +5,7 @@ import dev.kipd0.piano.config.NoteBlockData;
 import dev.kipd0.piano.config.NoteBlockLayout;
 import dev.kipd0.piano.config.SongNote;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
@@ -236,6 +236,7 @@ public class LayoutScreen extends Screen {
                                 button ->
                                         Minecraft
                                                 .getInstance()
+                                                .gui
                                                 .setScreen(
                                                         new SongScreen()
                                                 )
@@ -401,19 +402,12 @@ public class LayoutScreen extends Screen {
     }
 
     @Override
-    public void render(
-            GuiGraphics graphics,
+    public void extractRenderState(
+            GuiGraphicsExtractor graphics,
             int mouseX,
             int mouseY,
             float delta
     ) {
-        renderBackground(
-                graphics,
-                mouseX,
-                mouseY,
-                delta
-        );
-
         int center =
                 width / 2;
 
@@ -426,20 +420,20 @@ public class LayoutScreen extends Screen {
         int left =
                 center - panelWidth / 2;
 
-        graphics.drawCenteredString(
+        graphics.centeredText(
                 font,
                 "Piano Layouts",
                 center,
                 15,
-                0xFFFFFF
+                0xFFFFFFFF
         );
 
-        graphics.drawCenteredString(
+        graphics.centeredText(
                 font,
                 message,
                 center,
                 assignmentsTop - 32,
-                0xDDDDDD
+                0xFFDDDDDD
         );
 
         NoteBlockLayout layout =
@@ -447,12 +441,12 @@ public class LayoutScreen extends Screen {
                         .currentLayout();
 
         if (layout != null) {
-            graphics.drawString(
+            graphics.text(
                     font,
                     "Assigned note blocks",
                     left,
                     assignmentsTop - 12,
-                    0xAAAAAA,
+                    0xFFAAAAAA,
                     false
             );
 
@@ -465,7 +459,7 @@ public class LayoutScreen extends Screen {
             );
         }
 
-        super.render(
+        super.extractRenderState(
                 graphics,
                 mouseX,
                 mouseY,
@@ -474,7 +468,7 @@ public class LayoutScreen extends Screen {
     }
 
     private void drawAssignments(
-            GuiGraphics graphics,
+            GuiGraphicsExtractor graphics,
             NoteBlockLayout layout,
             int left,
             int top,
@@ -568,25 +562,25 @@ public class LayoutScreen extends Screen {
                             + data.z
                             + "]";
 
-            graphics.drawString(
+            graphics.text(
                     font,
                     text,
                     x,
                     y,
-                    0x55FF55,
+                    0xFF55FF55,
                     false
             );
         }
 
         if (visible < entries.size()) {
-            graphics.drawString(
+            graphics.text(
                     font,
                     "+ "
                             + (entries.size() - visible)
                             + " more",
                     left,
                     top + maxRows * 13,
-                    0x888888,
+                    0xFF888888,
                     false
             );
         }

@@ -4,7 +4,7 @@ import dev.kipd0.piano.PianoClient;
 import dev.kipd0.piano.config.Song;
 import dev.kipd0.piano.config.SongNote;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
@@ -266,6 +266,7 @@ public class SongScreen extends Screen {
                                 button ->
                                         Minecraft
                                                 .getInstance()
+                                                .gui
                                                 .setScreen(
                                                         new LayoutScreen()
                                                 )
@@ -544,19 +545,12 @@ public class SongScreen extends Screen {
     }
 
     @Override
-    public void render(
-            GuiGraphics graphics,
+    public void extractRenderState(
+            GuiGraphicsExtractor graphics,
             int mouseX,
             int mouseY,
             float delta
     ) {
-        renderBackground(
-                graphics,
-                mouseX,
-                mouseY,
-                delta
-        );
-
         int center = width / 2;
         int panelWidth =
                 Math.min(600, width - 40);
@@ -567,91 +561,91 @@ public class SongScreen extends Screen {
         Song song =
                 PianoClient.CONFIG.currentSong();
 
-        graphics.drawCenteredString(
+        graphics.centeredText(
                 font,
                 "Song Editor",
                 center,
                 15,
-                0xFFFFFF
+                0xFFFFFFFF
         );
 
-        graphics.drawString(
+        graphics.text(
                 font,
                 "Song name",
                 left,
                 nameBox.getY() - 11,
-                0xAAAAAA,
+                0xFFAAAAAA,
                 false
         );
 
         int layoutLabelY =
                 nameBox.getY() + 36;
 
-        graphics.drawString(
+        graphics.text(
                 font,
                 "Layout for this song",
                 left,
                 layoutLabelY,
-                0xAAAAAA,
+                0xFFAAAAAA,
                 false
         );
 
-        graphics.drawString(
+        graphics.text(
                 font,
                 "Sequence",
                 left,
                 sequenceTop - 11,
-                0xAAAAAA,
+                0xFFAAAAAA,
                 false
         );
 
-        graphics.drawString(
+        graphics.text(
                 font,
                 "Harp: 5    Bell: 5BE    Bass: 5BS    Flute: 5FL",
                 left,
                 sequenceTop + 27,
-                0x888888,
+                0xFF888888,
                 false
         );
 
-        graphics.drawString(
+        graphics.text(
                 font,
                 "More codes: BD SN HT GU CH XY IX CB DI BT BJ PL",
                 left,
                 sequenceTop + 40,
-                0x888888,
+                0xFF888888,
                 false
         );
 
         if (song != null) {
-            graphics.drawString(
+            graphics.text(
                     font,
                     "Notes: "
                             + song.notes.size(),
                     left,
                     sequenceTop + 57,
-                    0xAAAAAA,
+                    0xFFAAAAAA,
                     false
             );
         }
 
-        graphics.drawCenteredString(
+        graphics.centeredText(
                 font,
                 message,
                 center,
                 sequenceTop + 76,
-                0xDDDDDD
+                0xFFDDDDDD
         );
 
-        graphics.drawCenteredString(
+        graphics.centeredText(
                 font,
                 "Press P in the world to play or stop the selected song.",
                 center,
                 sequenceTop + 94,
-                0x777777
+                0xFF777777
         );
 
-        super.render(
+        super.extractRenderState(
                 graphics,
                 mouseX,
                 mouseY,

@@ -1,6 +1,6 @@
 # Piano Note Block Helper
 
-Client-side Fabric mod for Minecraft 1.21.11.
+Client-side Fabric mod for Minecraft 26.3. Requires Java 25.
 
 ## Default controls
 

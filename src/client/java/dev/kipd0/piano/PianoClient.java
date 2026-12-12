@@ -8,7 +8,7 @@ import dev.kipd0.piano.screen.LayoutScreen;
 import dev.kipd0.piano.screen.SongScreen;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.event.player.AttackBlockCallback;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -139,23 +139,23 @@ public class PianoClient implements ClientModInitializer {
             Minecraft client
     ) {
         while (layoutEditorKey.consumeClick()) {
-            if (client.screen == null) {
-                client.setScreen(
+            if (client.gui.screen() == null) {
+                client.gui.setScreen(
                         new LayoutScreen()
                 );
             }
         }
 
         while (songEditorKey.consumeClick()) {
-            if (client.screen == null) {
-                client.setScreen(
+            if (client.gui.screen() == null) {
+                client.gui.setScreen(
                         new SongScreen()
                 );
             }
         }
 
         while (playSongKey.consumeClick()) {
-            if (client.screen != null) {
+            if (client.gui.screen() != null) {
                 continue;
             }
 
@@ -189,7 +189,7 @@ public class PianoClient implements ClientModInitializer {
         }
 
         while (assignNoteKey.consumeClick()) {
-            if (client.screen == null) {
+            if (client.gui.screen() == null) {
                 assignLookedAtNote(client);
             }
         }
@@ -282,11 +282,10 @@ public class PianoClient implements ClientModInitializer {
             String translationKey,
             int key
     ) {
-        return KeyBindingHelper
-                .registerKeyBinding(
+        return KeyMappingHelper
+                .registerKeyMapping(
                         new KeyMapping(
                                 translationKey,
-                                InputConstants.Type.KEYSYM,
                                 key,
                                 CATEGORY
                         )
@@ -299,9 +298,8 @@ public class PianoClient implements ClientModInitializer {
     ) {
         if (client.player != null) {
             client.player
-                    .displayClientMessage(
-                            Component.literal(text),
-                            true
+                    .sendOverlayMessage(
+                            Component.literal(text)
                     );
         }
     }
